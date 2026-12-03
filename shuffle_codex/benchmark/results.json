@@ -1,0 +1,35 @@
+[
+  {
+    "seed": 123,
+    "trail": 0.27,
+    "target": 0,
+    "answer": 1,
+    "truth": 2,
+    "actual_swaps": 52,
+    "detected_swaps": 49,
+    "matches": 49,
+    "correct": false
+  },
+  {
+    "seed": 456,
+    "trail": 0.27,
+    "target": 3,
+    "answer": 1,
+    "truth": 4,
+    "actual_swaps": 52,
+    "detected_swaps": 51,
+    "matches": 51,
+    "correct": false
+  },
+  {
+    "seed": 789,
+    "trail": 0.27,
+    "target": 3,
+    "answer": 4,
+    "truth": 3,
+    "actual_swaps": 52,
+    "detected_swaps": 50,
+    "matches": 50,
+    "correct": false
+  }
+]
