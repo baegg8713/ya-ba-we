@@ -128,6 +128,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="shuffle_app", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fps", type=float, default=20.0)
+    p.add_argument("--legacy-motion", action="store_true",
+                   help="기존 영상용: 수평에 가까운 이동 및 타원 후보도 탐색")
     p.add_argument("--cfg", default="{}", help='Config 덮어쓰기 JSON, 예: {"still_sec": 1.0}')
     sub = p.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("verify", help="영상 위에 정답 캐릭터 궤도를 그려 저장")
@@ -152,7 +154,9 @@ def main(argv=None):
         mod = __import__(f"shuffle_app.{argv[0]}", fromlist=["main"])
         return mod.main(argv[1:])
     a = p.parse_args(argv)
-    cfg = Config(fps=a.fps, alt_checks=a.alt, **json.loads(a.cfg))
+    motion = {"height_min": 0.0, "shapes": ("parabola", "ellipse")} if a.legacy_motion else {}
+    motion.update(json.loads(a.cfg))
+    cfg = Config(fps=a.fps, alt_checks=a.alt, **motion)
     if a.cmd == "verify":
         cmd_verify(a, cfg)
     else:

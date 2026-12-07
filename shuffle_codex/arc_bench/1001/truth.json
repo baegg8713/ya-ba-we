@@ -1,0 +1,405 @@
+{
+ "seed": 1001,
+ "size": [
+  500,
+  450
+ ],
+ "fps": 20,
+ "target": 0,
+ "answer": 4,
+ "target_1based": 1,
+ "answer_1based": 5,
+ "frames": 435,
+ "medal_start": 15,
+ "medal_end": 97,
+ "move_start": 109,
+ "move_end": 394,
+ "individual_moves": 39,
+ "max_active": 4,
+ "spacing": 92.45813709949962,
+ "slots": [
+  [
+   65.08372580100075,
+   174.1658165683939
+  ],
+  [
+   157.54186290050038,
+   174.1658165683939
+  ],
+  [
+   250.0,
+   174.1658165683939
+  ],
+  [
+   342.4581370994996,
+   174.1658165683939
+  ],
+  [
+   434.91627419899925,
+   174.1658165683939
+  ]
+ ],
+ "trail": 0.29219193528041454,
+ "cursor": true,
+ "color": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shapes": [
+  "parabola"
+ ],
+ "events": [
+  {
+   "id": 3,
+   "src": 3,
+   "dst": 1,
+   "start": 109,
+   "end": 116,
+   "height": 106.47920101776667,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 1,
+   "dst": 3,
+   "start": 109,
+   "end": 122,
+   "height": -90.58317312875238,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 2,
+   "dst": 3,
+   "start": 129,
+   "end": 132,
+   "height": -104.79679758620797,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 3,
+   "dst": 2,
+   "start": 129,
+   "end": 143,
+   "height": 111.79054328148541,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 2,
+   "dst": 4,
+   "start": 151,
+   "end": 155,
+   "height": -71.10456469745274,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 4,
+   "dst": 2,
+   "start": 150,
+   "end": 168,
+   "height": 103.90528686332115,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 0,
+   "dst": 4,
+   "start": 167,
+   "end": 178,
+   "height": 101.97354864179242,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 4,
+   "dst": 0,
+   "start": 169,
+   "end": 180,
+   "height": -102.0726498336325,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 3,
+   "dst": 4,
+   "start": 188,
+   "end": 208,
+   "height": 143.28376593009025,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 4,
+   "dst": 1,
+   "start": 188,
+   "end": 201,
+   "height": -132.97775899258698,
+   "shape": "parabola"
+  },
+  {
+   "id": 3,
+   "src": 1,
+   "dst": 2,
+   "start": 188,
+   "end": 195,
+   "height": 68.73289599381535,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 2,
+   "dst": 3,
+   "start": 188,
+   "end": 195,
+   "height": 83.10053900081031,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 1,
+   "dst": 4,
+   "start": 213,
+   "end": 224,
+   "height": 98.66791106506858,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 4,
+   "dst": 0,
+   "start": 214,
+   "end": 227,
+   "height": 112.78639751786682,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 0,
+   "dst": 1,
+   "start": 211,
+   "end": 224,
+   "height": -67.6990293971785,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 4,
+   "dst": 3,
+   "start": 227,
+   "end": 241,
+   "height": 75.96133200414177,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 3,
+   "dst": 0,
+   "start": 227,
+   "end": 233,
+   "height": -115.09347089970323,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 0,
+   "dst": 4,
+   "start": 229,
+   "end": 239,
+   "height": -59.48878150257181,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 3,
+   "dst": 0,
+   "start": 247,
+   "end": 250,
+   "height": -51.37055946714336,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 0,
+   "dst": 3,
+   "start": 247,
+   "end": 250,
+   "height": -84.7448483091542,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 1,
+   "dst": 3,
+   "start": 260,
+   "end": 269,
+   "height": 145.49330842451525,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 3,
+   "dst": 1,
+   "start": 258,
+   "end": 262,
+   "height": -115.99581775198138,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 0,
+   "dst": 4,
+   "start": 276,
+   "end": 294,
+   "height": -101.9446111014626,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 4,
+   "dst": 2,
+   "start": 277,
+   "end": 286,
+   "height": 108.59804072027522,
+   "shape": "parabola"
+  },
+  {
+   "id": 3,
+   "src": 2,
+   "dst": 0,
+   "start": 275,
+   "end": 284,
+   "height": 64.29516374540866,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 4,
+   "dst": 3,
+   "start": 296,
+   "end": 305,
+   "height": 147.8318959450167,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 3,
+   "dst": 4,
+   "start": 296,
+   "end": 316,
+   "height": 98.81893590766754,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 1,
+   "dst": 0,
+   "start": 320,
+   "end": 330,
+   "height": -71.57603693339146,
+   "shape": "parabola"
+  },
+  {
+   "id": 3,
+   "src": 0,
+   "dst": 4,
+   "start": 320,
+   "end": 333,
+   "height": -154.9166704781295,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 4,
+   "dst": 1,
+   "start": 320,
+   "end": 332,
+   "height": 70.62641846065947,
+   "shape": "parabola"
+  },
+  {
+   "id": 3,
+   "src": 4,
+   "dst": 3,
+   "start": 340,
+   "end": 351,
+   "height": 57.7562407280213,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 2,
+   "dst": 4,
+   "start": 340,
+   "end": 352,
+   "height": 108.88299352312492,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 3,
+   "dst": 2,
+   "start": 340,
+   "end": 348,
+   "height": 85.04583718846736,
+   "shape": "parabola"
+  },
+  {
+   "id": 3,
+   "src": 3,
+   "dst": 1,
+   "start": 361,
+   "end": 365,
+   "height": 59.23255001875849,
+   "shape": "parabola"
+  },
+  {
+   "id": 1,
+   "src": 1,
+   "dst": 0,
+   "start": 361,
+   "end": 370,
+   "height": 70.46336420600186,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 0,
+   "dst": 3,
+   "start": 361,
+   "end": 371,
+   "height": -106.67077822522778,
+   "shape": "parabola"
+  },
+  {
+   "id": 2,
+   "src": 4,
+   "dst": 3,
+   "start": 381,
+   "end": 390,
+   "height": 102.80612367754614,
+   "shape": "parabola"
+  },
+  {
+   "id": 0,
+   "src": 2,
+   "dst": 4,
+   "start": 381,
+   "end": 394,
+   "height": -90.61335976212628,
+   "shape": "parabola"
+  },
+  {
+   "id": 4,
+   "src": 3,
+   "dst": 2,
+   "start": 381,
+   "end": 384,
+   "height": -124.57249441968095,
+   "shape": "parabola"
+  }
+ ]
+}

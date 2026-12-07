@@ -42,8 +42,9 @@ class Config:
     min_move_frames: int = 2
     max_move_sec: float = 1.5
     height_max: float = 2.2             # ×P
+    height_min: float = 0.42            # 생성 하한 0.5P에서 영상 보정 오차 허용
     height_step: float = 0.06           # ×P
-    shapes: tuple = ("parabola", "ellipse")
+    shapes: tuple = ("parabola",)
     near_slot_radius: float = 0.2       # ×P, 슬롯 근처 내부 점은 정지 캐릭터와 구분이 안 되므로
     near_slot_weight: float = 0.6       #     가중치를 낮춘다
     tau: float = 0.35                   # 증거 기준선(이보다 낮으면 음수 기여)

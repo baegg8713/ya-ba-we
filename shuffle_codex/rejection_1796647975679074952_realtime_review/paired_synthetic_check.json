@@ -1,0 +1,66 @@
+[
+  {
+    "seed": 7310,
+    "returned": 4,
+    "expected": 4,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7311,
+    "returned": 2,
+    "expected": 2,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7312,
+    "returned": 1,
+    "expected": 1,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7313,
+    "returned": 1,
+    "expected": 1,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7314,
+    "returned": 5,
+    "expected": 5,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7315,
+    "returned": 4,
+    "expected": 4,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7316,
+    "returned": 2,
+    "expected": 2,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  },
+  {
+    "seed": 7317,
+    "returned": 3,
+    "expected": 3,
+    "fallback": false,
+    "exchanges": 26,
+    "expected_exchanges": 26
+  }
+]

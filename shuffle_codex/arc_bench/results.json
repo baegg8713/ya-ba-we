@@ -1,0 +1,14 @@
+{
+  "generator": "shuffle_app.sim",
+  "shape": "parabola",
+  "size": [500, 450],
+  "slot_numbering": "1-based",
+  "alternative_checks": 0,
+  "wall_seconds": 220.2,
+  "rows": [
+    {"seed": 1001, "truth": 5, "pred": 5, "moves": 39, "found_moves": 39},
+    {"seed": 1002, "truth": 1, "pred": 1, "moves": 44, "found_moves": 44},
+    {"seed": 1003, "truth": 5, "pred": 5, "moves": 42, "found_moves": 42},
+    {"seed": 1004, "truth": 2, "pred": 2, "moves": 39, "found_moves": 39}
+  ]
+}

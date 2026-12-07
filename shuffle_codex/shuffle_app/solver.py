@@ -37,7 +37,11 @@ class MoveScorer:
         self.Dmax = max(self.Dmin, cfg.frames(cfg.max_move_sec))
         self.L = self.Dmax + 1
         self.ring = np.zeros((self.L, self.H, self.W), np.float32)
-        self.heights = np.arange(-cfg.height_max, cfg.height_max + 1e-9, cfg.height_step) * P
+        if not 0 <= cfg.height_min <= cfg.height_max or cfg.height_step <= 0:
+            raise ValueError("expected 0 <= height_min <= height_max and height_step > 0")
+        magnitudes = np.arange(cfg.height_min, cfg.height_max, cfg.height_step)
+        magnitudes = np.append(magnitudes, cfg.height_max)
+        self.heights = np.unique(np.r_[-magnitudes, magnitudes]) * P
         self.shapes = list(cfg.shapes)
         self.tables = {}
         for D in range(self.Dmin, self.Dmax + 1):

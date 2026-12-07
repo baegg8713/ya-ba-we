@@ -41,7 +41,7 @@ def _cursor(size):
     return a, c          # alpha, 밝기(1=흰색)
 
 
-def generate(out, seed=0, size=(500, 450), fps=20, shapes=("parabola", "ellipse"),
+def generate(out, seed=0, size=(500, 450), fps=20, shapes=("parabola",),
              color=None, trail=None, cursor=None, save_frames=False):
     r = random.Random(seed)
     W, H = size
@@ -63,7 +63,7 @@ def generate(out, seed=0, size=(500, 450), fps=20, shapes=("parabola", "ellipse"
 
     sec = lambda a, b: max(1, round(r.uniform(a, b) * fps))
     pre, medal_len, gap = sec(0.3, 1.5), sec(2.5, 5.0), sec(0.2, 1.2)
-    shuffle_len, still = sec(8, 15), sec(1.3, 2.5)
+    shuffle_len, still = sec(13, 15), sec(1.3, 2.5)
     target = r.randrange(5)
 
     # ---- 이동 일정 ----
@@ -92,9 +92,7 @@ def generate(out, seed=0, size=(500, 450), fps=20, shapes=("parabola", "ellipse"
                     for i, c in enumerate(mem):
                         start = f + (0 if r.random() < 0.6 else r.randint(1, 3))
                         D = r.choice([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] * 3 + [14, 16, 18, 20])
-                        m = r.random()
-                        hmag = (r.uniform(0, 0.08) if m < 0.2 else r.uniform(0.1, 0.6) if m < 0.45
-                                else r.uniform(0.7, 1.7)) * P
+                        hmag = r.uniform(0.5, 1.7) * P
                         plan.append(dict(id=c, src=src[i], dst=src[perm[i]], start=start, end=start + D,
                                          height=r.choice([-1, 1]) * hmag, shape=r.choice(shapes)))
                     by_src = {p["src"]: p for p in plan}
@@ -104,7 +102,9 @@ def generate(out, seed=0, size=(500, 450), fps=20, shapes=("parabola", "ellipse"
                     events.append(p)
                     slot_of[p["id"]] = p["dst"]
                     busy[p["id"]] = p["end"]
-                next_round = f + r.randint(2, 14)
+                # About half the old round rate. Bound the pause after arrival
+                # so that a pause between groups does not look like round end.
+                next_round = min(f + sec(0.8, 1.2), max(busy) + sec(0.3, 0.65))
         f += 1
     move_end = max(e["end"] for e in events)
 
@@ -202,7 +202,7 @@ def main(argv=None):
     p.add_argument("--out", default="sim_out")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--size", default="500x450")
-    p.add_argument("--shapes", default="parabola,ellipse")
+    p.add_argument("--shapes", default="parabola")
     p.add_argument("--frames", action="store_true")
     a = p.parse_args(argv)
     W, H = map(int, a.size.lower().split("x"))

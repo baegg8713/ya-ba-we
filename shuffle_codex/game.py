@@ -5,8 +5,10 @@ import numpy as np
 
 W,H,FPS=1000,840,20
 X=[110,305,500,695,890]; Y=400
+DEFAULT_SWAPS = 26
+MIN_HEIGHT = round(0.5 * (X[1] - X[0]))
 
-def generate(out='output',seed=42,swaps=52,trail=.18,save_frames=False):
+def generate(out='output',seed=42,swaps=DEFAULT_SWAPS,trail=.18,save_frames=False):
     r=random.Random(seed); out=Path(out); out.mkdir(parents=True,exist_ok=True)
     if save_frames: (out/'frames').mkdir(exist_ok=True)
     target=r.randrange(5); order=list(range(5)); active=[]; events=[]; history=[]; count=0; frame=0; max_active=0
@@ -36,7 +38,7 @@ def generate(out='output',seed=42,swaps=52,trail=.18,save_frames=False):
         if save_frames: cv2.imwrite(str(out/'frames'/f'{frame:04d}.png'),im)
         frame+=1; history.append(p); history[:]=history[-2:]
     for _ in range(100): draw(list(zip(X,[Y]*5)),True)
-    # Start approximately 52 swaps over 15 seconds; retain asynchronous arrivals.
+    # Spread the swaps across the same 15-second movement phase.
     schedule=[round(i*278/max(1,swaps-1)) for i in range(swaps)]
     for f in range(300):
         active=[e for e in active if e['end']>f]; moving={e['id'] for e in active}
@@ -47,9 +49,9 @@ def generate(out='output',seed=42,swaps=52,trail=.18,save_frames=False):
             if count==1 and 2 in free and 3 in free: a,b=2,3
             ids=[order[a],order[b]]; order[a],order[b]=order[b],order[a]
             for j,(ident,s,d) in enumerate(zip(ids,[a,b],[b,a])):
-                mode=r.random(); height=r.choice([-1,1])*(r.randint(0,8) if mode<.23 else r.randint(10,55) if mode<.45 else r.randint(65,290))
+                height=r.choice([-1,1])*r.randint(MIN_HEIGHT,290)
                 duration=r.choice([3,4,5,6,7,8,9,10,12,13])
-                if count==0: height=[0,5][j]; duration=[3,4][j]
+                if count==0: height=[-MIN_HEIGHT,MIN_HEIGHT][j]; duration=[3,4][j]
                 if count==1: height=[-285,270][j]; duration=[13,10][j]
                 e=dict(id=ident,src=s,dst=d,start=f,end=f+duration,height=height); active.append(e); events.append(e)
             count+=1
@@ -61,6 +63,6 @@ def generate(out='output',seed=42,swaps=52,trail=.18,save_frames=False):
     (out/'truth.json').write_text(json.dumps(truth,indent=2)); return truth
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('--out',default='output'); p.add_argument('--seed',type=int,default=42); p.add_argument('--swaps',type=int,default=52); p.add_argument('--trail',type=float,default=.18); p.add_argument('--frames',action='store_true'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--out',default='output'); p.add_argument('--seed',type=int,default=42); p.add_argument('--swaps',type=int,default=DEFAULT_SWAPS); p.add_argument('--trail',type=float,default=.18); p.add_argument('--frames',action='store_true'); a=p.parse_args()
     if not 1<=a.swaps<=100 or not 0<=a.trail<=1: p.error('swaps: 1-100; trail: 0-1')
     t=generate(a.out,a.seed,a.swaps,a.trail,a.frames); print({k:v for k,v in t.items() if k!='events'})

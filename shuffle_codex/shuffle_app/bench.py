@@ -93,7 +93,7 @@ def main(argv=None):
     p.add_argument("--seeds", default="0-19")
     p.add_argument("--out", default="bench_out")
     p.add_argument("--jobs", type=int, default=4)
-    p.add_argument("--shapes", default="parabola,ellipse")
+    p.add_argument("--shapes", default="parabola")
     p.add_argument("--size", default="500x450")
     p.add_argument("--cfg", default="{}", help='Config 덮어쓰기 JSON, 예: {"tau":0.3}')
     p.add_argument("--report", default=None)
