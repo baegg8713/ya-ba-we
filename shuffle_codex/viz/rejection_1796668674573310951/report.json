@@ -1,0 +1,174 @@
+{
+  "answer": 5,
+  "start_slot": 2,
+  "confident": true,
+  "events": [
+    {
+      "slots": [
+        4,
+        2
+      ],
+      "start_frame": 30,
+      "end_frame": 51,
+      "start_s": 2.031,
+      "end_s": 3.747,
+      "score": 1.46
+    },
+    {
+      "slots": [
+        5,
+        1
+      ],
+      "start_frame": 42,
+      "end_frame": 56,
+      "start_s": 2.879,
+      "end_s": 4.568,
+      "score": 1.527
+    },
+    {
+      "slots": [
+        3,
+        2
+      ],
+      "start_frame": 51,
+      "end_frame": 65,
+      "start_s": 3.747,
+      "end_s": 5.374,
+      "score": 1.633
+    },
+    {
+      "slots": [
+        5,
+        4
+      ],
+      "start_frame": 56,
+      "end_frame": 80,
+      "start_s": 4.568,
+      "end_s": 6.46,
+      "score": 1.309
+    },
+    {
+      "slots": [
+        3,
+        1
+      ],
+      "start_frame": 67,
+      "end_frame": 84,
+      "start_s": 5.491,
+      "end_s": 7.037,
+      "score": 1.525
+    },
+    {
+      "slots": [
+        4,
+        2
+      ],
+      "start_frame": 80,
+      "end_frame": 98,
+      "start_s": 6.46,
+      "end_s": 7.931,
+      "score": 1.58,
+      "split": true
+    },
+    {
+      "slots": [
+        5,
+        3
+      ],
+      "start_frame": 87,
+      "end_frame": 110,
+      "start_s": 7.226,
+      "end_s": 8.87,
+      "score": 1.583
+    },
+    {
+      "slots": [
+        4,
+        1
+      ],
+      "start_frame": 99,
+      "end_frame": 116,
+      "start_s": 8.011,
+      "end_s": 9.747,
+      "score": 1.554
+    },
+    {
+      "slots": [
+        5,
+        3
+      ],
+      "start_frame": 111,
+      "end_frame": 129,
+      "start_s": 8.948,
+      "end_s": 10.589,
+      "score": 1.709
+    },
+    {
+      "slots": [
+        2,
+        1
+      ],
+      "start_frame": 116,
+      "end_frame": 142,
+      "start_s": 9.747,
+      "end_s": 11.35,
+      "score": 1.567
+    },
+    {
+      "slots": [
+        4,
+        5
+      ],
+      "start_frame": 131,
+      "end_frame": 156,
+      "start_s": 10.712,
+      "end_s": 12.54,
+      "score": 1.38
+    },
+    {
+      "slots": [
+        2,
+        1
+      ],
+      "start_frame": 145,
+      "end_frame": 167,
+      "start_s": 11.581,
+      "end_s": 13.222,
+      "score": 1.7
+    },
+    {
+      "slots": [
+        5,
+        4
+      ],
+      "start_frame": 156,
+      "end_frame": 177,
+      "start_s": 12.54,
+      "end_s": 13.896,
+      "score": 1.633
+    },
+    {
+      "slots": [
+        2,
+        1
+      ],
+      "start_frame": 170,
+      "end_frame": 195,
+      "start_s": 13.431,
+      "end_s": 14.88,
+      "score": 1.695
+    },
+    {
+      "slots": [
+        4,
+        3
+      ],
+      "start_frame": 181,
+      "end_frame": 203,
+      "start_s": 14.149,
+      "end_s": 15.777,
+      "score": 1.657
+    }
+  ],
+  "unresolved": []
+}

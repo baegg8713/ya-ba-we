@@ -6,21 +6,58 @@
 `tracker = ShuffleTracker(fps=20)`를 한 번 만들고, 프레임마다
 `tracker.push(frame, timestamp)`를 호출한다.
 입력은 418×317 BGR 프레임이고 선택 인수 `timestamp`는 증가하는 초 단위 시각이다.
-메달이 사라진 후 빈 슬롯을 따로 추적하고, 두 슬롯 사이의 왕복 궤적과 복귀를
-확인해 교환을 확정한다. 정지 1초 후 결과 1~5를 한 번 반환한다. 추적 중에는
-`None`을 반환한다. 해결되지 않은 이동이 있으면 기본값 4를 쓰며, 보고서에
-`fallback`으로 표시한다.
+추적 중에는 `None`을, 정지 1초 뒤 결과 1~5를 한 번 반환한다(프레임당 약 10ms).
+
+동작 원리:
+1. 메달이 붙은 캐릭터와 다섯 슬롯 위치를 메달 프레임에서 찾는다.
+2. 슬롯마다 비어 있는 구간(vacancy)을 기록한다. 출발 시각은 캐릭터가 슬롯에 마지막으로
+   똑바로 앉아 있던 프레임으로 잡는다.
+3. 서로 겹치는 vacancy 묶음이 끝나면, 그 묶음을 가장 잘 설명하는 짝짓기를 고른다.
+   짝이 함께 출발했는지, 두 다리가 두 슬롯 사이의 위/아래 포물선을 따르는지를 점수로 보고,
+   묶음 전체에서 가장 좋은 조합을 고른다. 1프레임짜리 빈칸(옅은 색, 가림)은 무시한다.
+4. 짝이 없는 긴 vacancy는 나중에 다시 본다. 착지하자마자 다시 출발해 두 교환이 한
+   vacancy로 붙은 경우는 split, 지나가던 캐릭터가 빈 슬롯을 스쳐 vacancy가 둘로 끊긴
+   경우는 merge로 고친다.
+
+답은 항상 최선의 추정이다. 설명되지 않은 vacancy가 남거나, 교환을 하나도 못 봤거나,
+1등과 2등 짝짓기의 점수 차(`min_margin`)가 0.2보다 작으면 `fallback: true`(추측)로 표시한다.
+예전처럼 기본값 4로 바꾸지 않는다.
 
 ```powershell
-.\.venv\Scripts\python.exe shuffle_live.py --source rejection_1796647975679074952 --crop 430 218 418 327
+.\.venv\Scripts\python.exe shuffle_live.py --source rejection_1796647975679074952 --crop 430 218 418 327 --report 결과.json
 ```
 
-장치 입력은 `--source 0 --fps 20`으로 지정한다. 프레임 폴더의 `frames.jsonl`에서는
-파일명과 촬영 순서에 대응하는 전송 타임스탬프를 사용한다. `--report 결과.json`을
-추가하면 확인된 교환별 마지막 출발 전 접촉 시각(`start_s`), 처음 슬롯이 빈
-시각(`first_vacant_s`), 두 번째 복귀까지 관측한 시각(`end_s`)이 기록된다.
+장치 입력은 `--source 0 --fps 20`, Pi 스트림은 `--source -`(크롭된 418×317 BGR raw)로 준다.
+프레임 폴더는 `frames.jsonl`의 전송 시각을 쓰고, 목록에는 있지만 파일이 없는 프레임은 끊긴 프레임으로 본다.
 
-Codex에 이 폴더를 열고 AGENTS.md를 읽어 작업하도록 지시하세요.
+### 시각화
+
+```powershell
+.\.venv\Scripts\python.exe shuffle_viz.py --source rejection_1796647975679074952 --crop 430 218 418 327 --out viz\rejection_1796647975679074952 --truth 5
+```
+
+- `tracked.mp4`: 프레임마다 다섯 캐릭터의 위치에 시작 슬롯 번호를 붙여 보여 준다.
+  금색 링과 꼬리는 메달 캐릭터다. 점선 원은 가려져서 예측한 위치다.
+  진행 중인 교환과 최종 답도 함께 나온다.
+- `summary.png`: 시간-슬롯 땋은 그림이다. 굵은 금색 선이 메달 캐릭터이고, 교환 목록과 답이 들어 있다.
+- `--truth`는 그림에 일치 여부만 표시하며 추론에는 쓰지 않는다.
+
+### 검증
+
+```powershell
+.\.venv\Scripts\python.exe bench_live.py                          # 실캡처 2개
+.\.venv\Scripts\python.exe bench_live.py --sim 300 --workers 8     # 실게임 모사 합성 300게임
+.\.venv\Scripts\python.exe bench_live.py --sim 200 --mode general  # 더 가혹한 조건
+.\.venv\Scripts\python.exe -m unittest tests.test_shuffle_live_pairs tests.test_shuffle_live_games
+```
+
+`realsim.py`는 실캡처에서 잰 특성을 본뜬 합성 게임 생성기다. 쌍 교환만 있고, 교환 하나는
+1.3~1.8s, 한쪽은 위·한쪽은 아래 포물선이다. 프레임마다 색이 바뀌고, 원근 때문에 크기가 달라지고,
+잔상이 남는다. 13~20fps로 불규칙하게 받고 가끔 끊기며 JPEG로 압축한다. `truth.json`은 채점에만 쓴다.
+`general` 모드는 같은 방향 포물선, 짝마다 다른 이동 시간(0.45~2.5s), 동시 출발, 즉시 재출발을 섞는다.
+`real_lowfps`·`general_lowfps`는 10~13fps이다. 생성물은 `sim_bench/`(seed별로 다시 만들 수 있음)에 쓴다.
+
+ 이 폴더를 열고 AGENTS.md를 읽어 작업하도록 지시하세요.
 
 ## 포물선 테스트 영상 (PowerShell)
 
@@ -56,4 +93,3 @@ python offline_v1.py benchmark/789/game.mp4
 python benchmark.py --seeds 123 456 789 --out benchmark_new
 ```
 
-기존 검증 결과는 AGENTS.md 및 JSON 파일을 참고하세요. 이번 ZIP은 기존 작업 파일을 보존하고 인수인계 문서를 추가한 것이며 알고리즘의 재검증은 수행하지 않았습니다.

@@ -65,7 +65,8 @@ class PairedTrackerTests(unittest.TestCase):
 
     def test_single_departure_does_not_swap_identities(self):
         tracker, out = self.run_scene([[(0, 0, -85)]])
-        self.assertEqual(out, [4])
+        # Best estimate stays at the start slot; the unpaired vacancy is flagged.
+        self.assertEqual(out, [1])
         self.assertTrue(tracker.fallback)
         self.assertEqual(tracker.events, [])
 
